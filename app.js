@@ -1165,15 +1165,15 @@ function monthToNumber(month) {
 const EXCEL_HEADER_FILL = "0F172A";
 
 const EXCEL_HEADER_FONT = { bold: true, color: { rgb: "FFFFFF" } };
-const EXCEL_TITLE_FONT = { bold: true, color: { rgb: "0F172A" }, sz: 14 };
-const EXCEL_SUBTITLE_FONT = { italic: true, color: { rgb: "475569" } };
+const EXCEL_TITLE_FONT = { bold: true, color: { rgb: "1B3A2F" }, sz: 14 };
+const EXCEL_SUBTITLE_FONT = { italic: true, color: { rgb: "4D5B4C" } };
 
 function excelHeaderStyle() {
     return {
         font: EXCEL_HEADER_FONT,
         fill: { fgColor: { rgb: EXCEL_HEADER_FILL } },
         alignment: { horizontal: "center", vertical: "center", wrapText: true },
-        border: { bottom: { style: "thin", color: { rgb: "CBD5E1" } } }
+        border: { bottom: { style: "thin", color: { rgb: "D8CDAE" } } }
     };
 }
 
@@ -1529,7 +1529,7 @@ function renderAllYearsDashboardCharts() {
         type: 'bar',
         data: {
             labels: sortedYears.map(String),
-            datasets: [{ label: 'Combined Visitors', data: yearlyTotals, backgroundColor: '#0f766e', borderRadius: 6 }]
+            datasets: [{ label: 'Combined Visitors', data: yearlyTotals, backgroundColor: '#2F5D3A', borderRadius: 6 }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
     });
@@ -1695,8 +1695,8 @@ function setTrendBadge(elId, dirInfo) {
 function trendPointColor(series) {
     return ctx => {
         const s = series[ctx.dataIndex];
-        if (!s || !s.mom) return '#0f766e';
-        return s.mom.dir === 'up' ? '#059669' : s.mom.dir === 'down' ? '#e11d48' : '#64748b';
+        if (!s || !s.mom) return '#2F5D3A';
+        return s.mom.dir === 'up' ? '#2D6A4F' : s.mom.dir === 'down' ? '#9B3A2E' : '#6E6F5C';
     };
 }
 function trendTooltipFooter(series) {
@@ -1723,25 +1723,25 @@ function renderMonthlyTrend(yr, mu) {
                 datasets: [
                     {
                         label: 'Combined Visitors', data: dataOf('combined'),
-                        borderColor: '#0f766e', backgroundColor: 'rgba(15,118,110,0.10)', fill: true,
+                        borderColor: '#2F5D3A', backgroundColor: 'rgba(47,93,58,0.10)', fill: true,
                         borderWidth: 3, tension: 0.25, spanGaps: false,
                         pointRadius: 5, pointHoverRadius: 7, pointBorderColor: '#fff', pointBorderWidth: 2,
                         pointBackgroundColor: trendPointColor(series),
                         datalabels: hasDL ? {
                             display: ctx => ctx.dataset.data[ctx.dataIndex] !== null,
-                            align: 'top', anchor: 'end', offset: 2, color: '#0f172a',
+                            align: 'top', anchor: 'end', offset: 2, color: '#1B3A2F',
                             font: { size: 9, weight: 'bold' }, formatter: v => Number(v).toLocaleString()
                         } : undefined
                     },
                     {
                         label: 'Tourist Arrivals (AEs)', data: dataOf('ae'),
-                        borderColor: '#2563eb', backgroundColor: '#2563eb', borderWidth: 2, tension: 0.25,
+                        borderColor: '#3E6E94', backgroundColor: '#3E6E94', borderWidth: 2, tension: 0.25,
                         pointRadius: 3, spanGaps: false, fill: false,
                         datalabels: { display: false }
                     },
                     {
                         label: 'Same-Day Visitors (TAss)', data: dataOf('tass'),
-                        borderColor: '#d97706', backgroundColor: '#d97706', borderWidth: 2, tension: 0.25,
+                        borderColor: '#C09A3A', backgroundColor: '#C09A3A', borderWidth: 2, tension: 0.25,
                         pointRadius: 3, spanGaps: false, fill: false,
                         datalabels: { display: false }
                     }
@@ -1886,7 +1886,7 @@ function renderDashboardHighlights(yr, mu, filteredAE, filteredTAss) {
         if (chartDashTrendObj) chartDashTrendObj.destroy();
         const datasets = [{
             label: String(ty), data: series.map(s => s.hasData ? s.combined : null),
-            borderColor: '#0f766e', backgroundColor: 'rgba(15,118,110,0.12)', fill: true,
+            borderColor: '#2F5D3A', backgroundColor: 'rgba(47,93,58,0.12)', fill: true,
             borderWidth: 3, tension: 0.25, spanGaps: false,
             pointRadius: 5, pointHoverRadius: 7, pointBorderColor: '#fff', pointBorderWidth: 2,
             pointBackgroundColor: trendPointColor(series)
@@ -1894,7 +1894,7 @@ function renderDashboardHighlights(yr, mu, filteredAE, filteredTAss) {
         if (prevSeries.some(s => s.hasData)) {
             datasets.push({
                 label: String(ty - 1), data: prevSeries.map(s => s.hasData ? s.combined : null),
-                borderColor: '#94a3b8', backgroundColor: '#94a3b8', borderDash: [6, 4], borderWidth: 2,
+                borderColor: '#9C967C', backgroundColor: '#9C967C', borderDash: [6, 4], borderWidth: 2,
                 tension: 0.25, pointRadius: 2, spanGaps: false, fill: false
             });
         }
@@ -2926,7 +2926,7 @@ function renderTopAEReport() {
             labels: sorted.map(x => x.establishment),
             datasets: [{
                 data: sorted.map(x => x.count),
-                backgroundColor: ['#0f766e', '#14b8a6', '#2dd4bf', '#38bdf8', '#60a5fa', '#818cf8', '#a78bfa', '#c084fc', '#f472b6', '#fb7185']
+                backgroundColor: ['#1B3A2F', '#2F5D3A', '#5E8A64', '#8FB08F', '#C09A3A', '#D4B35A', '#9B3A2E', '#BE7060', '#3E6E94', '#8DA9C4']
             }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
@@ -2981,7 +2981,7 @@ function renderTopTAssReport() {
             labels: sorted.map(x => x.attraction),
             datasets: [{
                 data: sorted.map(x => x.count),
-                backgroundColor: ['#0d9488', '#06b6d4', '#0284c7', '#2563eb', '#4f46e5', '#7c3aed', '#9333ea', '#c026d3', '#db2777', '#e11d48']
+                backgroundColor: ['#1B3A2F', '#2F5D3A', '#5E8A64', '#8FB08F', '#C09A3A', '#D4B35A', '#9B3A2E', '#BE7060', '#3E6E94', '#8DA9C4']
             }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
@@ -3056,7 +3056,7 @@ function renderTopMunicipalitiesReport() {
     const ctx = document.getElementById('chartTopMuniYear').getContext('2d');
     if (chartTopMuniYearObj) chartTopMuniYearObj.destroy();
     const top10 = yearRanked.slice(0, 10);
-    const muniColors = ['#0f766e', '#14b8a6', '#2dd4bf', '#38bdf8', '#60a5fa', '#818cf8', '#a78bfa', '#c084fc', '#f472b6', '#fb7185'];
+    const muniColors = ['#1B3A2F', '#2F5D3A', '#5E8A64', '#8FB08F', '#C09A3A', '#D4B35A', '#9B3A2E', '#BE7060', '#3E6E94', '#8DA9C4'];
     const hasDataLabels = (typeof ChartDataLabels !== 'undefined');
     // Denominators for percentage-of-all-municipalities (not just the Top 10 shown), for the currently selected year/All-Years filter
     const allMuniMetricTotal = yearRanked.reduce((sum, x) => sum + x[metric], 0);
@@ -3111,7 +3111,7 @@ function renderTopMunicipalitiesReport() {
         plugins: hasDataLabels ? [ChartDataLabels] : [],
         data: {
             labels: top10ByAE.map(x => x.municipality),
-            datasets: [{ label: 'Tourist Arrivals (AEs)', data: top10ByAE.map(x => x.ae), backgroundColor: '#3b82f6' }]
+            datasets: [{ label: 'Tourist Arrivals (AEs)', data: top10ByAE.map(x => x.ae), backgroundColor: '#3E6E94' }]
         },
         options: {
             indexAxis: 'y',
@@ -3129,7 +3129,7 @@ function renderTopMunicipalitiesReport() {
                     }
                 },
                 datalabels: hasDataLabels ? {
-                    color: '#1e3a8a',
+                    color: '#1B3A2F',
                     anchor: 'end',
                     align: 'end',
                     font: { weight: 'bold', size: 9 },
@@ -3149,7 +3149,7 @@ function renderTopMunicipalitiesReport() {
         plugins: hasDataLabels ? [ChartDataLabels] : [],
         data: {
             labels: top10ByTAss.map(x => x.municipality),
-            datasets: [{ label: 'Same-Day Visitors (TAss)', data: top10ByTAss.map(x => x.tass), backgroundColor: '#14b8a6' }]
+            datasets: [{ label: 'Same-Day Visitors (TAss)', data: top10ByTAss.map(x => x.tass), backgroundColor: '#5E8A64' }]
         },
         options: {
             indexAxis: 'y',
@@ -3167,7 +3167,7 @@ function renderTopMunicipalitiesReport() {
                     }
                 },
                 datalabels: hasDataLabels ? {
-                    color: '#0f766e',
+                    color: '#2F5D3A',
                     anchor: 'end',
                     align: 'end',
                     font: { weight: 'bold', size: 9 },
@@ -3512,7 +3512,7 @@ function renderCountryReport() {
 
     const top10 = ranked.slice(0, 10);
     const hasDL = (typeof ChartDataLabels !== 'undefined');
-    const countryColors = ['#0f766e', '#14b8a6', '#2dd4bf', '#38bdf8', '#60a5fa', '#818cf8', '#a78bfa', '#c084fc', '#f472b6', '#fb7185'];
+    const countryColors = ['#1B3A2F', '#2F5D3A', '#5E8A64', '#8FB08F', '#C09A3A', '#D4B35A', '#9B3A2E', '#BE7060', '#3E6E94', '#8DA9C4'];
 
     const ctxPie = document.getElementById('chartCountryPie').getContext('2d');
     if (chartCountryPieObj) chartCountryPieObj.destroy();
@@ -3558,7 +3558,7 @@ function renderCountryReport() {
         plugins: hasDL ? [ChartDataLabels] : [],
         data: {
             labels: top10.map(x => x.country),
-            datasets: [{ label: 'Visitor Arrivals', data: top10.map(x => x.total), backgroundColor: '#0f766e' }]
+            datasets: [{ label: 'Visitor Arrivals', data: top10.map(x => x.total), backgroundColor: '#2F5D3A' }]
         },
         options: {
             indexAxis: 'y',
@@ -3576,7 +3576,7 @@ function renderCountryReport() {
                     }
                 },
                 datalabels: hasDL ? {
-                    color: '#1e3a8a',
+                    color: '#1B3A2F',
                     anchor: 'end',
                     align: 'end',
                     font: { weight: 'bold', size: 9 },
@@ -3627,7 +3627,7 @@ function exportCountryExcel() { if (!requireAdmin('download data')) return;
 
 const CMP_SHORT = { ae: 'AEs', tass: 'TAss', combined: 'Combined' };
 const CMP_LABELS = { ae: 'Tourist Arrivals (AEs)', tass: 'Same-Day Visitors (TAss)', combined: 'Combined Visitors' };
-const CMP_PALETTE = ['#f59e0b', '#0f766e', '#3b82f6', '#db2777', '#7c3aed', '#dc2626', '#0284c7', '#65a30d', '#9333ea', '#059669'];
+const CMP_PALETTE = ['#C09A3A', '#2F5D3A', '#3E6E94', '#9B3A2E', '#6B5219', '#BE7060', '#5E8A64', '#1B3A2F', '#8DA9C4', '#2D6A4F'];
 const cmpCharts = {};
 let cmpExportData = null;
 let cmpBreakExport = null;
@@ -3796,8 +3796,8 @@ function cmpDrawStacked(canvasId, labels, aeData, taData) {
         data: {
             labels,
             datasets: [
-                { label: 'Tourist Arrivals (AEs)', data: aeData, backgroundColor: '#3b82f6' },
-                { label: 'Same-Day Visitors (TAss)', data: taData, backgroundColor: '#14b8a6' }
+                { label: 'Tourist Arrivals (AEs)', data: aeData, backgroundColor: '#3E6E94' },
+                { label: 'Same-Day Visitors (TAss)', data: taData, backgroundColor: '#5E8A64' }
             ]
         },
         options: {
@@ -4217,7 +4217,7 @@ function cmpRenderBreakdown() {
             type: 'bar',
             data: {
                 labels: chartItems.map(x => (by === 'entity' && dataset === 'both' ? `[${x.kind === 'ae' ? 'AE' : 'TAss'}] ` : '') + x.name),
-                datasets: [{ label: `Change (${prevY} → ${lastY})`, data: chartItems.map(x => x.diff), backgroundColor: chartItems.map(x => x.diff >= 0 ? '#059669' : '#e11d48'), borderRadius: 4 }]
+                datasets: [{ label: `Change (${prevY} → ${lastY})`, data: chartItems.map(x => x.diff), backgroundColor: chartItems.map(x => x.diff >= 0 ? '#2D6A4F' : '#9B3A2E'), borderRadius: 4 }]
             },
             options: {
                 indexAxis: 'y', responsive: true, maintainAspectRatio: false,
